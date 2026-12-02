@@ -3,299 +3,535 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ritej Dkhili — Ingénieur IA & Data Science</title>
-<meta name="description" content="Portfolio de Ritej Dkhili, ingénieur IA & Data Science : systèmes multi-agents, RAG / GraphRAG, IA générative.">
+<title>Ritej Dkhili — AI &amp; Data Engineer</title>
+<meta name="description" content="Portfolio de Ritej Dkhili : ingénieur IA spécialisé en systèmes multi-agents, RAG / GraphRAG et IA générative.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ink:#14202e; --muted:#5b6b7c; --line:#e3e8ee; --bg:#fbfcfd; --card:#ffffff;
-    --accent:#1f4e79; --accent-soft:#eaf1f8; --accent-2:#2f7d6b;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px}
-  a{color:var(--accent);text-decoration:none}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+:root{
+  --bg:#060910; --bg2:#0a0f1a; --card:#0d1320; --line:rgba(148,170,210,.12); --line2:rgba(148,170,210,.22);
+  --ink:#e8eef8; --muted:#8b98ad; --dim:#5d6a80;
+  --a1:#8b7bff; --a2:#3fe0b5; --a3:#ff8a6b;
+  --grad:linear-gradient(100deg,var(--a1),var(--a2));
+  --mono:"JetBrains Mono",ui-monospace,monospace; --head:"Space Grotesk",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--a1);color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono)}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-  /* Navigation */
-  nav{position:sticky;top:0;z-index:10;background:rgba(251,252,253,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-  nav .logo{font-weight:700;color:var(--ink);letter-spacing:.2px}
-  nav .links a{color:var(--muted);margin-left:22px;font-size:15px}
-  nav .links a:hover{color:var(--accent)}
-  @media (max-width:720px){nav .links{display:none}}
+/* fond : grille + halo */
+body::before{content:"";position:fixed;inset:0;z-index:-2;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%);opacity:.5}
+.glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle,rgba(139,123,255,.16),transparent 65%);transform:translate(-50%,-50%);transition:opacity .3s}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--grad);z-index:60}
 
-  /* Hero */
-  header.hero{padding:88px 0 64px}
-  .hero-grid{display:flex;align-items:center;gap:48px}
-  .hero-grid .txt{flex:1}
-  .avatar{width:220px;height:220px;border-radius:50%;object-fit:cover;flex-shrink:0;border:6px solid #fff;box-shadow:0 12px 34px rgba(20,32,46,.14)}
-  @media (max-width:760px){.hero-grid{flex-direction:column-reverse;align-items:flex-start;gap:28px}.avatar{width:150px;height:150px}}
-  .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:5px 12px;border-radius:999px;margin-bottom:18px}
-  .hero h1{font-size:clamp(36px,6vw,56px);line-height:1.1;letter-spacing:-1px}
-  .hero h2{font-size:clamp(20px,3vw,26px);font-weight:500;color:var(--accent);margin:10px 0 20px}
-  .hero p{max-width:680px;color:var(--muted);font-size:18px}
-  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--ink);background:var(--card);transition:.15s}
-  .btn:hover{border-color:var(--accent);color:var(--accent)}
-  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .btn.primary:hover{background:#173d5f;color:#fff}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(6,9,16,.78);backdrop-filter:blur(14px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid var(--line2)}
+.brand b{font-family:var(--head);font-weight:600;display:block;line-height:1.1}
+.brand small{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.links{display:flex;gap:28px;align-items:center}
+.links a{font-size:14px;color:var(--muted);transition:.2s}
+.links a:hover{color:var(--ink)}
+.links .cta{color:var(--ink);border:1px solid var(--line2);padding:9px 16px;border-radius:10px}
+.links .cta:hover{border-color:var(--a2);color:var(--a2)}
+@media(max-width:900px){.links a:not(.cta){display:none}}
 
-  section{padding:56px 0;border-top:1px solid var(--line)}
-  .kicker{font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
-  section h3.title{font-size:30px;letter-spacing:-.5px;margin-bottom:28px}
+/* points latéraux */
+.dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:40}
+.dots a{width:8px;height:8px;border-radius:50%;background:var(--dim);transition:.25s;position:relative}
+.dots a.on{background:var(--a2);box-shadow:0 0 0 4px rgba(63,224,181,.18)}
+.dots a span{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap;opacity:0;transition:.2s}
+.dots a:hover span{opacity:1}
+@media(max-width:900px){.dots{display:none}}
 
-  /* Projet phare */
-  .feature{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px;box-shadow:0 10px 30px rgba(20,32,46,.05)}
-  .feature .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
-  .feature h4{font-size:24px}
-  .meta{color:var(--muted);font-size:14px}
-  .feature .lead{margin:12px 0 22px;color:var(--muted);font-size:17px}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:26px}
-  .stat{background:var(--accent-soft);border-radius:12px;padding:16px}
-  .stat b{display:block;font-size:26px;color:var(--accent);line-height:1.2}
-  .stat span{font-size:14px;color:var(--muted)}
+/* hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:30px;padding-top:90px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--a2);text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:28px;height:1px;background:var(--a2)}
+h1{font-family:var(--head);font-size:clamp(40px,5.4vw,72px);line-height:1;letter-spacing:-2.5px;font-weight:600}
+h1 .line{display:block;overflow:hidden}
+h1 .line span{display:inline-block;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+h1 .line:nth-child(2) span{animation-delay:.12s}
+h1 .line:nth-child(3) span{animation-delay:.24s}
+@keyframes up{to{transform:none}}
+.lead{color:var(--muted);font-size:18px;max-width:540px;margin:28px 0 34px}
+.lead b{color:var(--ink);font-weight:500}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid var(--line2);transition:.25s}
+.btn:hover{border-color:var(--ink);transform:translateY(-2px)}
+.btn.main{background:var(--grad);color:#07101a;border:none}
+.btn.main:hover{box-shadow:0 10px 40px rgba(63,224,181,.25)}
+.typed{font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:34px;min-height:20px}
+.typed i{color:var(--a2);font-style:normal}
+.caret{display:inline-block;width:8px;height:15px;background:var(--a2);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 
-  /* Schéma d'architecture */
-  .archi{border:1px dashed #c9d5e2;border-radius:14px;padding:20px;margin-bottom:24px;background:#fcfdff}
-  .archi .row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-  .node{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;text-align:center;min-width:150px}
-  .node small{display:block;color:var(--muted);font-size:12px}
-  .node.main{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
-  .node.agent{border-color:#b8d8cf;background:#f1f8f6}
-  .arrow{text-align:center;color:#9aabbd;font-size:18px;line-height:1;margin:8px 0}
+.stage{position:relative;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:end}
+#net{width:100%;height:100%;display:block}
+.stage .cap{position:absolute;top:-6px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.stage .hint{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:11px;color:var(--dim)}
+@media(max-width:980px){.hero{grid-template-columns:1fr;padding-top:110px}.stage{justify-self:center;max-width:440px}}
 
-  ul.points{list-style:none;display:grid;gap:10px}
-  ul.points li{padding-left:22px;position:relative}
-  ul.points li::before{content:"";position:absolute;left:4px;top:10px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-  .chip{font-size:13px;padding:4px 11px;border-radius:999px;background:#f1f4f7;color:#334457;border:1px solid var(--line)}
+/* bande de chiffres */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px;background:rgba(13,19,32,.6);backdrop-filter:blur(6px);margin-top:10px}
+.strip div{padding:22px 24px;border-right:1px solid var(--line)}
+.strip div:last-child{border:none}
+.strip small{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.strip b{font-family:var(--head);font-size:24px;font-weight:600}
+@media(max-width:820px){.strip{grid-template-columns:1fr 1fr}.strip div:nth-child(2){border-right:none}.strip div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 
-  /* Cartes */
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
-  .grid.g2{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
-  @media (max-width:820px){.grid.g2{grid-template-columns:1fr}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;transition:.15s}
-  .card:hover{border-color:#c6d4e3;box-shadow:0 8px 24px rgba(20,32,46,.06)}
-  .card .where{font-size:13px;font-weight:600;color:var(--accent-2);margin-bottom:6px}
-  .card h4{font-size:18px;margin-bottom:8px;line-height:1.35}
-  .card p{color:var(--muted);font-size:15px;flex:1}
-  .card .chips{margin-top:16px}
+/* sections */
+section{padding:130px 0 40px}
+.sec-k{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--a1);text-transform:uppercase;margin-bottom:16px}
+h2{font-family:var(--head);font-size:clamp(34px,4.6vw,58px);line-height:1.05;letter-spacing:-1.5px;font-weight:600;max-width:760px}
+.sec-p{color:var(--muted);max-width:620px;margin:18px 0 50px;font-size:17px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
 
-  /* Parcours */
-  .timeline{display:grid;gap:16px}
-  .tl{display:grid;grid-template-columns:170px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
-  .tl:last-child{border-bottom:none}
-  .tl .date{color:var(--muted);font-size:14px;font-weight:600}
-  .tl h4{font-size:17px}
-  .tl p{color:var(--muted);font-size:15px}
-  @media (max-width:640px){.tl{grid-template-columns:1fr;gap:4px}}
+/* démo PFE */
+.demo{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
+@media(max-width:980px){.demo{grid-template-columns:1fr}}
+.panel{background:linear-gradient(180deg,rgba(17,25,42,.9),rgba(10,15,26,.9));border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.term-top{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.term-top i{width:11px;height:11px;border-radius:50%;background:#2a3346}
+.term-top i:nth-child(1){background:#ff6b6b}.term-top i:nth-child(2){background:#ffd166}.term-top i:nth-child(3){background:#3fe0b5}
+.term-top span{font-family:var(--mono);font-size:12px;color:var(--muted);margin-left:8px}
+.term{font-family:var(--mono);font-size:13px;padding:20px;height:330px;overflow:hidden;color:#b9c4d6}
+.term p{opacity:0;transform:translateX(-8px);animation:in .35s forwards;margin-bottom:6px;white-space:pre-wrap}
+@keyframes in{to{opacity:1;transform:none}}
+.t-a{color:var(--a1)}.t-b{color:var(--a2)}.t-c{color:var(--a3)}.t-d{color:#ffd166}.t-m{color:var(--dim)}
+.term-ctrl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-top:1px solid var(--line)}
+.run{font-family:var(--mono);font-size:13px;background:var(--grad);color:#07101a;border:none;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:600}
+.run:disabled{opacity:.5;cursor:wait}
+.clock{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.side{padding:26px;display:flex;flex-direction:column;gap:22px}
+.side h3{font-family:var(--head);font-size:22px;font-weight:600}
+.side .co{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.race small{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:6px}
+.bar{height:10px;border-radius:99px;background:#141c2c;overflow:hidden;margin-bottom:14px}
+.bar div{height:100%;width:0;border-radius:99px;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.bar .slow{background:#3a4459}.bar .fast{background:var(--grad)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{font-family:var(--head);font-size:26px;display:block}
+.kpi span{font-size:13px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-family:var(--mono);font-size:12px;padding:5px 10px;border-radius:8px;border:1px solid var(--line2);color:#c4cee0}
+.pfe-points{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.pfe-points div{border:1px solid var(--line);border-radius:16px;padding:20px;background:rgba(13,19,32,.6)}
+.pfe-points em{font-family:var(--mono);font-style:normal;font-size:11px;color:var(--a2);letter-spacing:1px}
+.pfe-points h4{font-family:var(--head);font-size:17px;margin:8px 0 6px}
+.pfe-points p{font-size:14px;color:var(--muted)}
+@media(max-width:980px){.pfe-points{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.pfe-points{grid-template-columns:1fr}}
 
-  /* Compétences */
-  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-  .skill h4{font-size:15px;margin-bottom:10px}
+/* expériences : timeline */
+.tl{position:relative;padding-left:40px}
+.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--a1),var(--a2),transparent)}
+.job{position:relative;padding:0 0 56px}
+.job::before{content:"";position:absolute;left:-35px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--a2);box-shadow:0 0 18px rgba(63,224,181,.5)}
+.job .meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:6px}
+.job h3{font-family:var(--head);font-size:26px;font-weight:600}
+.job h3 small{font-size:15px;color:var(--muted);font-weight:400;margin-left:8px}
+.job-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+@media(max-width:760px){.job-grid{grid-template-columns:1fr}}
 
-  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px}
-  .simple{list-style:none;display:grid;gap:10px}
-  .simple li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-  .simple li span{display:block;color:var(--muted);font-size:14px}
+/* cartes */
+.card{position:relative;border-radius:18px;padding:26px;background:var(--card);border:1px solid var(--line);transition:transform .35s,border-color .35s;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(400px circle at var(--x,50%) var(--y,0%),rgba(139,123,255,.55),transparent 45%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:.3s}
+.card:hover::before{opacity:1}
+.card:hover{transform:translateY(-4px)}
+.card .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(139,123,255,.12);color:var(--a1);font-family:var(--mono);font-size:16px;margin-bottom:16px}
+.card h4{font-family:var(--head);font-size:19px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.card p{color:var(--muted);font-size:15px}
+.card .tags{margin-top:18px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:980px){.cards3{grid-template-columns:1fr}}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:-20px 0 30px}
+.filters button{all:unset;cursor:pointer;font-family:var(--mono);font-size:13px;padding:9px 14px;border-radius:10px;border:1px solid var(--line2);color:var(--muted);transition:.2s}
+.filters button.on,.filters button:hover{color:#07101a;background:var(--grad);border-color:transparent}
+.pcat{font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--a2);margin-bottom:6px}
+.card.hide{display:none}
+.card .num{position:absolute;top:18px;right:22px;font-family:var(--mono);font-size:12px;color:var(--dim)}
 
-  footer{padding:56px 0 70px;border-top:1px solid var(--line);text-align:center}
-  footer h3{font-size:28px;margin-bottom:10px}
-  footer p{color:var(--muted);margin-bottom:24px}
-  footer .cta{justify-content:center}
-  .copy{margin-top:40px;font-size:13px;color:#8a99a8}
+/* compétences */
+.skills{display:grid;grid-template-columns:280px 1fr;gap:28px}
+@media(max-width:860px){.skills{grid-template-columns:1fr}}
+.cats{display:flex;flex-direction:column;gap:8px}
+.cats button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-radius:14px;border:1px solid var(--line);color:var(--muted);font-family:var(--head);font-size:17px;transition:.25s}
+.cats button small{font-family:var(--mono);font-size:12px}
+.cats button.on,.cats button:hover{color:var(--ink);border-color:var(--a1);background:rgba(139,123,255,.08)}
+.skillbox{border:1px solid var(--line);border-radius:20px;padding:30px;background:var(--card);min-height:290px}
+.skillbox h3{font-family:var(--head);font-size:24px;margin-bottom:6px}
+.skillbox > p{color:var(--muted);margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:10px 14px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.02);font-size:14px;opacity:0;transform:scale(.9);animation:pop .4s forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.chip em{display:block;font-style:normal;font-family:var(--mono);font-size:11px;color:var(--a2);margin-top:2px}
+
+/* parcours */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.edu{border:1px solid var(--line);border-radius:20px;padding:30px;background:var(--card)}
+.edu .yr{font-family:var(--mono);font-size:12px;color:var(--a2)}
+.edu h3{font-family:var(--head);font-size:24px;margin:8px 0 4px}
+.edu p{color:var(--muted)}
+.edu + .edu{margin-top:18px}
+.list{display:grid;gap:12px}
+.item{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--card)}
+.item i{width:40px;height:40px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;font-style:normal;font-family:var(--mono);color:var(--a2);background:rgba(63,224,181,.1)}
+.item b{font-family:var(--head);font-weight:600;display:block}
+.item span{color:var(--muted);font-size:14px}
+.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.lang{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card)}
+.lang b{font-family:var(--head)}
+.lang span{display:block;color:var(--muted);font-size:13px}
+.lang .lv{height:4px;border-radius:9px;background:#18202f;margin-top:10px;overflow:hidden}
+.lang .lv div{height:100%;background:var(--grad)}
+
+/* contact */
+.contact{text-align:center;padding:150px 0 70px}
+.contact h2{margin:0 auto}
+.contact .sec-p{margin:20px auto 40px}
+.mail{display:inline-flex;align-items:center;gap:14px;font-family:var(--mono);font-size:clamp(16px,2.2vw,22px);border:1px solid var(--line2);border-radius:16px;padding:18px 26px;cursor:pointer;transition:.25s;background:var(--card)}
+.mail:hover{border-color:var(--a2)}
+.mail small{font-size:12px;color:var(--a2)}
+.socials{display:flex;justify-content:center;gap:12px;margin-top:26px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-family:var(--mono);font-size:12px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 .line span{transform:none}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div id="progress"></div>
+<div class="glow" id="glow"></div>
 
-<nav>
+<nav id="nav">
   <div class="wrap">
-    <a class="logo" href="#top">Ritej Dkhili</a>
+    <a class="brand" href="#top"><img src="photo.jpg" alt="Ritej Dkhili"><span><b>Ritej Dkhili</b><small>AI &amp; Data Engineer</small></span></a>
     <div class="links">
-      <a href="#projet-phare">Projet phare</a>
-      <a href="#experiences">Expériences</a>
-      <a href="#projets">Projets</a>
-      <a href="#competences">Compétences</a>
-      <a href="#contact">Contact</a>
+      <a href="#pfe">Projet phare</a><a href="#experiences">Expériences</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#parcours">Parcours</a>
+      <a class="cta" href="#contact">Me contacter</a>
     </div>
   </div>
 </nav>
 
-<header class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div class="txt">
-    <span class="tag">Disponible pour un poste en IA</span>
-    <h1>Ritej Dkhili</h1>
-    <h2>Ingénieur IA &amp; Data Science</h2>
-    <p>Ingénieur IA issu de l'ESSAI, spécialisé dans la conception de <strong>systèmes multi-agents</strong>, d'architectures <strong>RAG / GraphRAG</strong> et de solutions d'<strong>IA générative</strong> au service des métiers. Habitué à mener un projet de bout en bout, du besoin métier au déploiement cloud (Docker, CI/CD, AWS), avec une évaluation rigoureuse des résultats.</p>
-    <div class="cta">
-      <a class="btn primary" href="CV_Ritej_Dkhili.pdf" target="_blank" rel="noopener">Télécharger mon CV</a>
-      <a class="btn" href="https://www.linkedin.com/in/dkhili-ritej-515ba030a/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/ritejdkhili3" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="mailto:ritejdk3@gmail.com">ritejdk3@gmail.com</a>
+<div class="dots" id="dots">
+  <a href="#top"><span>Accueil</span></a><a href="#pfe"><span>Projet phare</span></a><a href="#experiences"><span>Expériences</span></a>
+  <a href="#projets"><span>Projets</span></a><a href="#competences"><span>Compétences</span></a><a href="#parcours"><span>Parcours</span></a><a href="#contact"><span>Contact</span></a>
+</div>
+
+<!-- HERO -->
+<header class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <div class="kicker">AI &amp; Data Engineer · Tunisie</div>
+      <h1><span class="line"><span>Plusieurs agents.</span></span><span class="line"><span>Une seule</span></span><span class="line"><span class="grad">intelligence.</span></span></h1>
+      <p class="lead">Je conçois des <b>systèmes multi-agents</b>, des architectures <b>RAG / GraphRAG</b> et des solutions d'<b>IA générative</b> au service des métiers, du besoin jusqu'au déploiement cloud, avec des résultats mesurés.</p>
+      <div class="btns">
+        <a class="btn main" href="#pfe">Voir la démo ↓</a>
+        <a class="btn" href="CV_Ritej_Dkhili.pdf" target="_blank" rel="noopener">Télécharger mon CV</a>
+      </div>
+      <div class="typed"><span class="t-m">$</span> <i id="typed"></i><span class="caret"></span></div>
     </div>
+    <div class="stage">
+      <div class="cap">Un orchestrateur, des agents spécialisés</div>
+      <canvas id="net" aria-label="Animation d'un réseau d'agents IA"></canvas>
+      <div class="hint">Survolez un agent</div>
     </div>
-    <img class="avatar" src="photo.jpg" alt="Photo de Ritej Dkhili">
+  </div>
+  <div class="strip reveal">
+    <div><small>Formation</small><b>Ingénieur · ESSAI</b></div>
+    <div><small>Projet de fin d'études</small><b class="grad">8 min → 35 s</b></div>
+    <div><small>Expérience</small><b>4 stages IA &amp; data</b></div>
+    <div><small>Spécialité</small><b>IA · Data · ML</b></div>
   </div>
 </header>
 
-<section id="projet-phare">
+<!-- PFE -->
+<section id="pfe">
   <div class="wrap">
-    <div class="kicker">Projet phare · Stage de fin d'études</div>
-    <h3 class="title">Assistant IA multi-agents pour l'assurance santé</h3>
+    <div class="sec-k reveal">Projet phare · Healio</div>
+    <h2 class="reveal">Un formulaire d'assurance santé rempli en <span class="grad">35 secondes</span>.</h2>
+    <p class="sec-p reveal">Mon projet de fin d'études : un assistant où des agents IA spécialisés se partagent le travail des gestionnaires. Lancez la démo pour voir les agents collaborer.</p>
 
-    <div class="feature">
-      <div class="head">
-        <h4>Healio Technologies</h4>
-        <span class="meta">Févr. 2026 – Juil. 2026 · Tunis</span>
+    <div class="demo reveal">
+      <div class="panel">
+        <div class="term-top"><i></i><i></i><i></i><span>orchestrateur — langgraph · simulation</span></div>
+        <div class="term" id="term"><p class="t-m"># Cliquez sur « Traiter un formulaire » pour lancer la simulation</p></div>
+        <div class="term-ctrl"><span class="clock" id="clock">00:00</span><button class="run" id="run">▶ Traiter un formulaire</button></div>
       </div>
-      <p class="lead">Un assistant où des agents IA spécialisés se partagent le travail des gestionnaires d'assurance santé : recherche documentaire, détection de fraude et remplissage automatique des bulletins de soins.</p>
-
-      <div class="stats">
-        <div class="stat"><b>15 min → 35 s</b><span>pour saisir un bulletin de soins</span></div>
-        <div class="stat"><b>0,87</b><span>fidélité des réponses (DeepEval)</span></div>
-        <div class="stat"><b>0,82 / 0,78</b><span>précision / rappel en détection de fraude</span></div>
-      </div>
-
-      <div class="archi" aria-label="Schéma de l'architecture">
-        <div class="row"><div class="node">Gestionnaire<small>Interface React / CopilotKit</small></div></div>
-        <div class="arrow">↓</div>
-        <div class="row"><div class="node main">Orchestrateur LangGraph<small>API FastAPI · mémoire persistante · outils via MCP</small></div></div>
-        <div class="arrow">↓</div>
-        <div class="row">
-          <div class="node agent">Agent recherche<small>documentaire</small></div>
-          <div class="node agent">Agent détection<small>de fraude</small></div>
-          <div class="node agent">Agent remplissage<small>des bulletins</small></div>
+      <div class="panel side">
+        <div><div class="co">Févr. – Juil. 2026 · Tunis</div><h3>Assistant IA multi-agents pour l'assurance santé</h3></div>
+        <div class="race">
+          <small><span>Saisie manuelle</span><span>8 min</span></small><div class="bar"><div class="slow" id="b1"></div></div>
+          <small><span>Avec l'assistant</span><span>35 s</span></small><div class="bar"><div class="fast" id="b2"></div></div>
         </div>
-        <div class="arrow">↓</div>
-        <div class="row">
-          <div class="node">GraphRAG · Neo4j<small>requêtes Cypher générées par le LLM</small></div>
-          <div class="node">Recherche hybride · Weaviate<small>dense + sparse</small></div>
+        <div class="kpis">
+          <div class="kpi"><b class="grad">0,87 / 0,84</b><span>fidélité / pertinence</span></div>
+          <div class="kpi"><b>0,82 / 0,78</b><span>précision / rappel fraude</span></div>
         </div>
+        <div class="tags"><span class="tag">LangGraph</span><span class="tag">GraphRAG</span><span class="tag">Neo4j</span><span class="tag">Weaviate</span><span class="tag">MCP</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">DeepEval</span><span class="tag">AWS EC2</span></div>
       </div>
+    </div>
 
-      <ul class="points">
-        <li>Conçu de bout en bout une <strong>architecture multi-agents (LangGraph)</strong> où des agents spécialisés se partagent le travail des gestionnaires.</li>
-        <li>Mis en place une base de connaissances hybride : <strong>GraphRAG (Neo4j)</strong> et <strong>recherche dense + sparse (Weaviate)</strong>, pour des réponses fiables et sourcées.</li>
-        <li>Mesuré la qualité avec <strong>DeepEval</strong> : fidélité des réponses de 0,87, détection de fraude avec une précision de 0,82 et un rappel de 0,78.</li>
-        <li>Livré une solution prête pour la production : <strong>FastAPI</strong>, <strong>MCP</strong>, <strong>React / CopilotKit</strong>, <strong>Docker</strong> sur <strong>AWS EC2</strong> et CI/CD <strong>GitHub Actions</strong>.</li>
-      </ul>
-      <div class="chips">
-        <span class="chip">LangGraph</span><span class="chip">GraphRAG</span><span class="chip">Neo4j</span><span class="chip">Weaviate</span><span class="chip">MCP</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">DeepEval</span><span class="chip">Docker</span><span class="chip">AWS EC2</span><span class="chip">GitHub Actions</span>
-      </div>
+    <div class="pfe-points">
+      <div class="reveal"><em>01 · ARCHITECTURE</em><h4>Multi-agents LangGraph</h4><p>Des agents spécialisés pour la recherche, la fraude et la saisie, coordonnés par un orchestrateur.</p></div>
+      <div class="reveal"><em>02 · CONNAISSANCES</em><h4>GraphRAG hybride</h4><p>Neo4j avec requêtes Cypher générées par le LLM, plus une recherche dense + sparse sur Weaviate.</p></div>
+      <div class="reveal"><em>03 · QUALITÉ</em><h4>Évaluation DeepEval</h4><p>Fidélité 0,87, pertinence 0,84 ; détection de fraude avec 0,82 de précision et 0,78 de rappel.</p></div>
+      <div class="reveal"><em>04 · PRODUCTION</em><h4>Prêt à déployer</h4><p>FastAPI, outils via MCP, interface React / CopilotKit, Docker sur AWS EC2, CI/CD GitHub Actions.</p></div>
     </div>
   </div>
 </section>
 
+<!-- EXPERIENCES -->
 <section id="experiences">
   <div class="wrap">
-    <div class="kicker">Expériences</div>
-    <h3 class="title">Ce que j'ai construit en stage</h3>
-    <div class="grid g2">
-      <article class="card">
-        <div class="where">Imperial Intelligent Technologies · 2025</div>
-        <h4>Assistant d'analyse de données en langage naturel</h4>
-        <p>La question d'un responsable métier est traduite en SQL, la requête est vérifiée avant exécution, puis le résultat est renvoyé sous forme de graphique commenté. Les équipes obtiennent leurs chiffres sans attendre l'équipe data.</p>
-        <div class="chips"><span class="chip">LangGraph</span><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">Plotly</span></div>
-      </article>
-      <article class="card">
-        <div class="where">Imperial Intelligent Technologies · 2025</div>
-        <h4>Comparaison des devis fournisseurs</h4>
-        <p>Extraction automatique des devis PDF, comparaison prix / délais / conditions, score par fournisseur et note de synthèse pour faciliter la décision d'achat.</p>
-        <div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">FastAPI</span></div>
-      </article>
-      <article class="card">
-        <div class="where">Tunisie Telecom · 2024</div>
-        <h4>Scénarios de test générés à partir des spécifications</h4>
-        <p>Un outil lit les spécifications fonctionnelles et propose automatiquement les scénarios de test correspondants (cas nominaux et cas limites), exportés en scripts pytest prêts à être relus par l'équipe QA.</p>
-        <div class="chips"><span class="chip">LLM</span><span class="chip">pytest</span><span class="chip">QA</span></div>
-      </article>
-      <article class="card">
-        <div class="where">Tunisie Telecom · 2024</div>
-        <h4>Veille concurrentielle des offres télécom</h4>
-        <p>Collecte planifiée des forfaits, prix et promotions des concurrents, résumé par LLM et rapport hebdomadaire envoyé à l'équipe marketing.</p>
-        <div class="chips"><span class="chip">Automatisation</span><span class="chip">LLM</span></div>
-      </article>
+    <div class="sec-k reveal">Expérience professionnelle</div>
+    <h2 class="reveal">De la donnée brute<br>à <span class="grad">l'agent en production</span>.</h2>
+    <p class="sec-p reveal">Quatre stages, du clustering et de la vision par ordinateur jusqu'aux systèmes multi-agents.</p>
+    <div class="tl">
+      <div class="job reveal">
+        <div class="meta">Févr. 2026 – Juil. 2026 · Tunis</div>
+        <h3>Healio <small>Stage de fin d'études en IA</small></h3>
+        <div class="job-grid"><div class="card"><div class="ico">⇄</div><h4>Assistant multi-agents pour l'assurance santé</h4><p>Recherche documentaire, détection de fraude et remplissage automatique des formulaires de remboursement : de 8 minutes à 35 secondes par formulaire.</p><div class="tags"><span class="tag">LangGraph</span><span class="tag">GraphRAG</span><span class="tag">Neo4j</span><span class="tag">Weaviate</span></div></div><div class="card"><div class="ico">↗</div><h4>Interface générative et mise en production</h4><p>Backend FastAPI asynchrone, outils exposés via MCP, interface CopilotKit / React qui affiche en direct les formulaires pré-remplis et les risques ; Docker sur AWS EC2.</p><div class="tags"><span class="tag">FastAPI</span><span class="tag">MCP</span><span class="tag">CopilotKit</span><span class="tag">AWS</span></div></div></div>
+      </div>
+      <div class="job reveal">
+        <div class="meta">Juin 2025 – Août 2025 · Tunisie</div>
+        <h3>Imperia AI <small>Stage IA</small></h3>
+        <div class="job-grid"><div class="card"><div class="ico">⌕</div><h4>Plateforme de recrutement pilotée par l'IA</h4><p>Lecture automatique des CV (Docling, OCR, extraction par LLM en JSON validé), scraping agentique des offres d'emploi et indexation dans Qdrant.</p><div class="tags"><span class="tag">LangChain</span><span class="tag">Docling</span><span class="tag">Pydantic</span><span class="tag">Qdrant</span></div></div><div class="card"><div class="ico">≡</div><h4>Matching candidat–poste et observabilité</h4><p>Score hybride (critères stricts + pertinence sémantique), couche RAG pour les recruteurs, suivi des coûts et de la latence avec Langfuse, déploiement sur Azure.</p><div class="tags"><span class="tag">RAG</span><span class="tag">Langfuse</span><span class="tag">FastAPI</span><span class="tag">Azure</span></div></div></div>
+      </div>
+      <div class="job reveal">
+        <div class="meta">Juil. 2024 – Août 2024 · Tunisie</div>
+        <h3>Observatoire National de la Sécurité Routière <small>Stage</small></h3>
+        <div class="job-grid"><div class="card"><div class="ico">◎</div><h4>Détection de véhicules en temps réel</h4><p>Détection et classification des véhicules sur des flux vidéo avec YOLOv8 et des CNN (ResNet, AlexNet, EfficientNet) avec mécanisme d'attention.</p><div class="tags"><span class="tag">YOLOv8</span><span class="tag">TensorFlow</span><span class="tag">OpenCV</span></div></div><div class="card"><div class="ico">▤</div><h4>Rapports de trafic automatisés</h4><p>Génération automatique de rapports d'analyse du trafic routier à partir des détections, avec un LLM (Llama 3.3).</p><div class="tags"><span class="tag">Llama 3.3</span><span class="tag">Python</span><span class="tag">scikit-learn</span></div></div></div>
+      </div>
+      <div class="job reveal">
+        <div class="meta">Juin 2024 – Juil. 2024 · Tunisie</div>
+        <h3>Tunisie Telecom <small>Stage data</small></h3>
+        <div class="job-grid"><div class="card"><div class="ico">◔</div><h4>Segmentation des clients</h4><p>Analyse des données transactionnelles (appels, recharges, internet), pipeline de nettoyage et de feature engineering, puis clustering K-Means en profils homogènes.</p><div class="tags"><span class="tag">Pandas</span><span class="tag">scikit-learn</span><span class="tag">K-Means</span><span class="tag">SQL</span></div></div><div class="card"><div class="ico">▦</div><h4>Tableaux de bord Power BI</h4><p>Tableaux de bord interactifs pour visualiser les segments de clients et suivre les indicateurs clés.</p><div class="tags"><span class="tag">Power BI</span><span class="tag">SQL</span></div></div></div>
+      </div>
     </div>
   </div>
 </section>
 
+<!-- PROJETS -->
 <section id="projets">
   <div class="wrap">
-    <div class="kicker">Projets académiques</div>
-    <h3 class="title">Projets personnels et d'école</h3>
-    <div class="grid">
-      <article class="card">
-        <h4>Détection des sujets émergents dans les avis clients</h4>
-        <p>Collecte d'avis et de commentaires publics sur une marque, regroupement automatique par thème (BERTopic) et alerte quand un sujet prend de l'ampleur, avec un résumé généré par LLM.</p>
-        <div class="chips"><span class="chip">Python</span><span class="chip">BERTopic</span><span class="chip">LLM</span><span class="chip">Streamlit</span></div>
-      </article>
-      <article class="card">
-        <h4>Assistant de révision à partir des supports de cours</h4>
-        <p>Indexation de polycopiés et de notes manuscrites (OCR) pour répondre aux questions des étudiants en citant la page du cours, et génération de fiches et de quiz de révision.</p>
-        <div class="chips"><span class="chip">RAG</span><span class="chip">OCR</span><span class="chip">Qdrant</span><span class="chip">FastAPI</span></div>
-      </article>
-      <article class="card">
-        <h4>Simulateur vocal d'entretien d'embauche</h4>
-        <p>L'utilisateur passe un entretien à l'oral face à un recruteur virtuel adapté au poste visé, puis reçoit un retour détaillé sur le contenu et la clarté de ses réponses.</p>
-        <div class="chips"><span class="chip">Whisper</span><span class="chip">LLM</span><span class="chip">TTS</span><span class="chip">React</span></div>
-      </article>
+    <div class="sec-k reveal">Projets académiques</div>
+    <h2 class="reveal">IA, data science, <span class="grad">et tout ce qu'il y a entre</span>.</h2>
+    <p class="sec-p reveal">Projets d'école et personnels, du modèle de machine learning au tableau de bord, en passant par l'IA générative et les pipelines de données.</p>
+    <div class="filters reveal" id="filters"><button class="on" data-f="Tous">Tous</button><button class="" data-f="IA générative">IA générative</button><button class="" data-f="Machine Learning">Machine Learning</button><button class="" data-f="Data Science">Data Science</button><button class="" data-f="Data Analyst">Data Analyst</button><button class="" data-f="Data Engineering">Data Engineering</button></div>
+    <div class="cards3" id="pgrid">
+      <article class="card reveal" data-cat="IA générative"><span class="num">01</span><div class="ico">✎</div><div class="pcat">IA générative</div><h4>Assistant de révision à partir des cours</h4><p>Polycopiés et notes manuscrites (OCR) indexés dans une base vectorielle pour répondre en citant la page du cours, avec génération de fiches et de quiz.</p><div class="tags"><span class="tag">RAG</span><span class="tag">OCR</span><span class="tag">Qdrant</span><span class="tag">FastAPI</span></div></article>
+      <article class="card reveal" data-cat="IA générative"><span class="num">02</span><div class="ico">◖</div><div class="pcat">IA générative</div><h4>Simulateur vocal d'entretien d'embauche</h4><p>Un recruteur virtuel adapté au poste visé fait passer l'entretien à l'oral (transcription Whisper, voix de synthèse), puis note le contenu et la clarté des réponses.</p><div class="tags"><span class="tag">Whisper</span><span class="tag">LLM</span><span class="tag">TTS</span><span class="tag">React</span></div></article>
+      <article class="card reveal" data-cat="Machine Learning"><span class="num">03</span><div class="ico">◇</div><div class="pcat">Machine Learning</div><h4>Prédiction de l'attrition client (churn)</h4><p>Préparation des données clients, comparaison de modèles et explication des prédictions avec SHAP pour cibler les clients à risque.</p><div class="tags"><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">SHAP</span><span class="tag">Pandas</span></div></article>
+      <article class="card reveal" data-cat="Machine Learning"><span class="num">04</span><div class="ico">⚑</div><div class="pcat">Machine Learning</div><h4>Détection de fraude bancaire</h4><p>Transactions fortement déséquilibrées : rééchantillonnage SMOTE, LightGBM et choix du seuil sur la courbe précision-rappel.</p><div class="tags"><span class="tag">LightGBM</span><span class="tag">SMOTE</span><span class="tag">imbalanced-learn</span></div></article>
+      <article class="card reveal" data-cat="Data Science"><span class="num">05</span><div class="ico">◔</div><div class="pcat">Data Science</div><h4>Sujets émergents dans les avis clients</h4><p>Regroupement automatique des avis par thème (BERTopic) et alerte quand un sujet prend de l'ampleur, avec un résumé généré par LLM.</p><div class="tags"><span class="tag">BERTopic</span><span class="tag">NLP</span><span class="tag">Streamlit</span></div></article>
+      <article class="card reveal" data-cat="Data Science"><span class="num">06</span><div class="ico">∿</div><div class="pcat">Data Science</div><h4>Prévision de la demande</h4><p>Séries temporelles de ventes : décomposition, comparaison SARIMA / Prophet et prévisions à 3 mois avec intervalles de confiance.</p><div class="tags"><span class="tag">Statsmodels</span><span class="tag">Prophet</span><span class="tag">Python</span></div></article>
+      <article class="card reveal" data-cat="Data Analyst"><span class="num">07</span><div class="ico">▦</div><div class="pcat">Data Analyst</div><h4>Tableau de bord des ventes retail</h4><p>Modèle de données en étoile, mesures DAX et tableau de bord interactif : chiffre d'affaires, marges, top produits et saisonnalité.</p><div class="tags"><span class="tag">Power BI</span><span class="tag">SQL</span><span class="tag">DAX</span></div></article>
+      <article class="card reveal" data-cat="Data Engineering"><span class="num">08</span><div class="ico">⇶</div><div class="pcat">Data Engineering</div><h4>Pipeline de données automatisé</h4><p>Ingestion quotidienne, transformations testées et chargement dans un entrepôt PostgreSQL, orchestré et conteneurisé.</p><div class="tags"><span class="tag">Airflow</span><span class="tag">dbt</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span></div></article>
     </div>
   </div>
 </section>
 
+<!-- COMPETENCES -->
 <section id="competences">
   <div class="wrap">
-    <div class="kicker">Compétences</div>
-    <h3 class="title">Ma boîte à outils</h3>
-    <div class="skills">
-      <div class="skill"><h4>IA &amp; LLM</h4><div class="chips"><span class="chip">LangGraph</span><span class="chip">LangChain</span><span class="chip">Systèmes multi-agents</span><span class="chip">RAG</span><span class="chip">GraphRAG</span><span class="chip">MCP</span><span class="chip">Prompt engineering</span><span class="chip">DeepEval</span><span class="chip">Whisper</span><span class="chip">OCR</span></div></div>
-      <div class="skill"><h4>Data</h4><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Pandas</span><span class="chip">scikit-learn</span><span class="chip">BERTopic</span><span class="chip">Plotly</span><span class="chip">Streamlit</span></div></div>
-      <div class="skill"><h4>Bases de données</h4><div class="chips"><span class="chip">Neo4j (Cypher)</span><span class="chip">Weaviate</span><span class="chip">Qdrant</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span></div></div>
-      <div class="skill"><h4>Développement</h4><div class="chips"><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">Spring Boot</span><span class="chip">pytest</span></div></div>
-      <div class="skill"><h4>Cloud &amp; DevOps</h4><div class="chips"><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">GitLab CI</span><span class="chip">AWS (EC2)</span><span class="chip">Serveurs GPU</span></div></div>
+    <div class="sec-k reveal">Compétences</div>
+    <h2 class="reveal">Une boîte à outils <span class="grad">de bout en bout</span>.</h2>
+    <p class="sec-p reveal">Choisissez un domaine pour voir les outils, et où je les ai utilisés.</p>
+    <div class="skills reveal">
+      <div class="cats" id="cats"></div>
+      <div class="skillbox" id="skillbox"></div>
     </div>
   </div>
 </section>
 
+<!-- PARCOURS -->
 <section id="parcours">
   <div class="wrap">
+    <div class="sec-k reveal">Parcours &amp; engagement</div>
+    <h2 class="reveal">Apprendre, <span class="grad">et partager</span>.</h2>
+    <p class="sec-p reveal">Une formation d'ingénieur en statistique et en analyse de l'information, et une vie associative active.</p>
     <div class="two">
-      <div>
-        <div class="kicker">Formation</div>
-        <h3 class="title">Parcours</h3>
-        <div class="timeline">
-          <div class="tl"><div class="date">2023 – 2026</div><div><h4>ESSAI – Cycle ingénieur</h4><p>École Supérieure de la Statistique et de l'Analyse de l'Information, Tunis</p></div></div>
-          <div class="tl"><div class="date">2021 – 2023</div><div><h4>IPEIN</h4><p>Cycle préparatoire – Mathématiques et Physique, Nabeul</p></div></div>
-        </div>
+      <div class="reveal">
+        <div class="edu"><div class="yr">2023 – 2026</div><h3>ESSAI — Cycle ingénieur</h3><p>École Supérieure de la Statistique et de l'Analyse de l'Information, Tunis</p></div>
+        <div class="edu"><div class="yr">2021 – 2023</div><h3>IPEIN — Cycle préparatoire</h3><p>Mathématiques et Physique, Nabeul</p></div>
       </div>
-      <div>
-        <div class="kicker">Engagement</div>
-        <h3 class="title">Vie associative</h3>
-        <ul class="simple">
-          <li>Membre actif du Club Machine Learning<span>ESSAI</span></li>
-          <li>Membre actif du Microsoft Club<span>ENICarthage – École Nationale d'Ingénieurs de Carthage</span></li>
-          <li>Membre de la JCI Ariana<span>Jeune Chambre Internationale</span></li>
-        </ul>
-        <div class="kicker" style="margin-top:28px">Langues</div>
-        <div class="chips" style="margin-top:8px"><span class="chip">Arabe · langue maternelle</span><span class="chip">Français · courant</span><span class="chip">Anglais · courant</span></div>
+      <div class="reveal">
+        <div class="list">
+          <div class="item"><i>ML</i><div><b>Membre actif du Club Machine Learning</b><span>ESSAI</span></div></div>
+          <div class="item"><i>MS</i><div><b>Membre actif du Microsoft Club</b><span>ENICarthage — École Nationale d'Ingénieurs de Carthage</span></div></div>
+          <div class="item"><i>JCI</i><div><b>Membre de la JCI Ariana</b><span>Jeune Chambre Internationale</span></div></div>
+        </div>
+        <div class="langs">
+          <div class="lang"><b>Arabe</b><span>Langue maternelle</span><div class="lv"><div style="width:100%"></div></div></div>
+          <div class="lang"><b>Français</b><span>Courant</span><div class="lv"><div style="width:85%"></div></div></div>
+          <div class="lang"><b>Anglais</b><span>Courant</span><div class="lv"><div style="width:80%"></div></div></div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<footer id="contact">
+<!-- CONTACT -->
+<section class="contact" id="contact">
   <div class="wrap">
-    <h3>Travaillons ensemble</h3>
-    <p>Vous cherchez un ingénieur IA pour concevoir des solutions multi-agents ou RAG ? Écrivez-moi.</p>
-    <div class="cta">
-      <a class="btn primary" href="mailto:ritejdk3@gmail.com">M'écrire</a>
-      <a class="btn" href="https://www.linkedin.com/in/dkhili-ritej-515ba030a/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="CV_Ritej_Dkhili.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+    <div class="sec-k reveal">Contact</div>
+    <h2 class="reveal">Construisons votre <span class="grad">prochain agent</span>.</h2>
+    <p class="sec-p reveal">Je suis disponible pour un poste en IA. Écrivez-moi, je réponds rapidement.</p>
+    <div class="mail reveal" id="mail" role="button" tabindex="0">ritejdk3@gmail.com <small id="copied">copier</small></div>
+    <div class="socials reveal">
+      <a class="btn" href="https://www.linkedin.com/in/dkhili-ritej-515ba030a/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/ritejdkhili3" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="CV_Ritej_Dkhili.pdf" target="_blank" rel="noopener">CV (PDF) ↗</a>
     </div>
-    <div class="copy">© 2026 Ritej Dkhili</div>
   </div>
-</footer>
+</section>
+<footer><div class="wrap"><span>© 2026 Ritej Dkhili</span><span>Conçu et codé à la main · hébergé sur GitHub Pages</span></div></footer>
 
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- réseau d'agents (canvas) ---------- */
+(() => {
+  const cv = document.getElementById('net'), ctx = cv.getContext('2d');
+  const names = [['Recherche','documentaire'],['Fraude','détection'],['Saisie','bulletins'],['GraphRAG','Neo4j'],['Évaluation','DeepEval'],['Déploiement','AWS · Docker']];
+  let W, H, R, agents = [], msgs = [], hover = -1, t = 0, mouse = {x: -1, y: -1};
+  function size(){ const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width*d; cv.height = r.height*d; ctx.setTransform(d,0,0,d,0,0); W = r.width; H = r.height; R = Math.min(W,H)*0.36; }
+  size(); addEventListener('resize', size);
+  agents = names.map((n,i) => ({n, a: i/names.length*Math.PI*2 - Math.PI/2}));
+  cv.addEventListener('mousemove', e => { const r = cv.getBoundingClientRect(); mouse = {x: e.clientX-r.left, y: e.clientY-r.top}; });
+  cv.addEventListener('mouseleave', () => { mouse = {x:-1,y:-1}; });
+  const pos = (ag) => { const a = ag.a + t*0.0012; return {x: W/2 + Math.cos(a)*R, y: H/2 + Math.sin(a)*R*0.92}; };
+  function spawn(){ const i = Math.random()*agents.length|0; msgs.push({i, p: 0, out: Math.random() < .5, c: Math.random() < .5 ? '#8b7bff' : '#3fe0b5'}); }
+  function draw(){
+    t += reduce ? 0 : 1;
+    ctx.clearRect(0,0,W,H);
+    const cx = W/2, cy = H/2, P = agents.map(pos);
+    hover = -1; P.forEach((p,i) => { if (Math.hypot(p.x-mouse.x, p.y-mouse.y) < 34) hover = i; });
+    // orbites
+    ctx.strokeStyle = 'rgba(148,170,210,.10)'; ctx.lineWidth = 1;
+    for (let k=1;k<=3;k++){ ctx.beginPath(); ctx.ellipse(cx,cy,R*k/3*1.08,R*k/3*0.99,0,0,Math.PI*2); ctx.stroke(); }
+    // liens agents-agents
+    P.forEach((p,i) => { const q = P[(i+1)%P.length]; ctx.strokeStyle='rgba(148,170,210,.07)'; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke(); });
+    // liens vers l'orchestrateur
+    P.forEach((p,i) => { const g = ctx.createLinearGradient(cx,cy,p.x,p.y); const on = i===hover;
+      g.addColorStop(0, on ? 'rgba(63,224,181,.9)' : 'rgba(139,123,255,.35)'); g.addColorStop(1, on ? 'rgba(63,224,181,.6)' : 'rgba(63,224,181,.12)');
+      ctx.strokeStyle = g; ctx.lineWidth = on ? 2 : 1; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(p.x,p.y); ctx.stroke(); });
+    // messages
+    if (!reduce && t % 14 === 0) spawn();
+    msgs.forEach(m => { m.p += 0.012; const p = P[m.i], f = m.out ? m.p : 1-m.p; const x = cx + (p.x-cx)*f, y = cy + (p.y-cy)*f;
+      ctx.fillStyle = m.c; ctx.shadowColor = m.c; ctx.shadowBlur = 12; ctx.beginPath(); ctx.arc(x,y,2.6,0,Math.PI*2); ctx.fill(); ctx.shadowBlur = 0; });
+    msgs = msgs.filter(m => m.p < 1);
+    // orchestrateur
+    const pulse = 1 + Math.sin(t*0.05)*0.06;
+    const rg = ctx.createRadialGradient(cx,cy,0,cx,cy,70*pulse); rg.addColorStop(0,'rgba(139,123,255,.35)'); rg.addColorStop(1,'rgba(139,123,255,0)');
+    ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(cx,cy,70*pulse,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#0d1320'; ctx.strokeStyle = 'rgba(139,123,255,.9)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(cx,cy,34,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#e8eef8'; ctx.font = '600 12px "Space Grotesk",sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Orchestrateur', cx, cy+3);
+    ctx.fillStyle = '#8b98ad'; ctx.font = '10px "JetBrains Mono",monospace'; ctx.fillText('LangGraph', cx, cy+52);
+    // agents
+    P.forEach((p,i) => { const on = i===hover, r = on ? 11 : 8;
+      ctx.fillStyle = on ? '#3fe0b5' : '#0d1320'; ctx.strokeStyle = '#3fe0b5'; ctx.lineWidth = 1.5;
+      ctx.shadowColor = '#3fe0b5'; ctx.shadowBlur = on ? 22 : 8; ctx.beginPath(); ctx.arc(p.x,p.y,r,0,Math.PI*2); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+      const right = p.x >= cx; ctx.textAlign = right ? 'left' : 'right'; const dx = right ? 18 : -18;
+      ctx.fillStyle = on ? '#ffffff' : '#e8eef8'; ctx.font = '600 13px "Space Grotesk",sans-serif'; ctx.fillText(agents[i].n[0], p.x+dx, p.y-2);
+      ctx.fillStyle = '#8b98ad'; ctx.font = '10.5px "JetBrains Mono",monospace'; ctx.fillText(agents[i].n[1], p.x+dx, p.y+13); });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ---------- texte tapé ---------- */
+(() => {
+  const words = ['construire un agent qui lit vos documents', 'connecter un LLM à un graphe Neo4j', 'mesurer la fidélité d\'un RAG', 'déployer sur AWS avec Docker'];
+  const el = document.getElementById('typed'); let w = 0, c = 0, del = false;
+  (function tick(){ const s = words[w]; el.textContent = s.slice(0, c);
+    if (!del && c < s.length) c++; else if (!del) { del = true; return setTimeout(tick, 1600); }
+    else if (c > 0) c--; else { del = false; w = (w+1) % words.length; }
+    setTimeout(tick, del ? 28 : 55); })();
+})();
+
+/* ---------- démo PFE ---------- */
+(() => {
+  const term = document.getElementById('term'), btn = document.getElementById('run'), clock = document.getElementById('clock');
+  const steps = [
+    [0,'t-m','> bulletin_de_soins_0427.pdf reçu'],
+    [3,'t-a','[orchestrateur] plan : extraire → vérifier → remplir'],
+    [6,'t-b','[agent·recherche] lecture du document et des garanties du contrat'],
+    [11,'t-b','[agent·recherche] GraphRAG Neo4j : 4 règles de remboursement trouvées'],
+    [16,'t-c','[agent·fraude] comparaison avec l\'historique de l\'assuré…'],
+    [21,'t-c','[agent·fraude] risque faible (score 0,12) ✓'],
+    [25,'t-d','[agent·saisie] remplissage automatique de 23 champs'],
+    [30,'t-a','[orchestrateur] contrôle qualité : réponse sourcée ✓'],
+    [35,'t-b','✔ formulaire prêt pour validation par le gestionnaire — 35 s']
+  ];
+  btn.addEventListener('click', () => {
+    btn.disabled = true; term.innerHTML = ''; document.getElementById('b1').style.width = '0'; document.getElementById('b2').style.width = '0';
+    const start = performance.now(), speed = 120; // 1 s simulée = 120 ms
+    let i = 0;
+    (function loop(now){ const s = Math.min(35, (now - start) / speed); clock.textContent = '00:' + String(Math.floor(s)).padStart(2,'0');
+      while (i < steps.length && steps[i][0] <= s) { const p = document.createElement('p'); p.className = steps[i][1]; p.textContent = steps[i][2]; term.appendChild(p); i++; }
+      if (s < 35) requestAnimationFrame(loop);
+      else { btn.disabled = false; btn.textContent = '↻ Relancer'; document.getElementById('b1').style.width = '100%'; document.getElementById('b2').style.width = '7.3%'; }
+    })(start);
+  });
+})();
+
+/* ---------- compétences ---------- */
+(() => {
+  const data = {
+    'IA & LLM': ['Concevoir des agents qui raisonnent, cherchent et agissent.', [['LangGraph','PFE'],['LangChain','Imperia AI'],['Systèmes multi-agents','PFE'],['RAG','PFE · Imperia AI'],['GraphRAG','PFE'],['MCP','PFE'],['Prompt engineering','tous'],['DeepEval','PFE'],['Langfuse','Imperia AI'],['Docling · OCR','Imperia AI'],['YOLOv8 · CNN','ONSR'],['Llama 3.3','ONSR'],['Whisper','simulateur']]],
+    'Data & ML': ['Transformer des données brutes en décisions.', [['Python','tous'],['SQL','Tunisie Telecom'],['Pandas','Tunisie Telecom'],['K-Means','Tunisie Telecom'],['TensorFlow · OpenCV','ONSR'],['scikit-learn','churn'],['XGBoost / LightGBM','churn · fraude'],['SHAP','churn'],['BERTopic','avis clients'],['Prophet / SARIMA','prévision'],['Power BI · DAX','Tunisie Telecom'],['Plotly · Streamlit','projets']]],
+    'Bases de données': ['Stocker, relier et retrouver la connaissance.', [['Neo4j (Cypher)','PFE'],['Weaviate','PFE'],['Qdrant','Imperia AI'],['PostgreSQL','pipeline'],['MySQL','projets']]],
+    'Développement': ['Livrer des applications complètes.', [['FastAPI','PFE · Imperia AI'],['React · CopilotKit','PFE'],['Pydantic','Imperia AI'],['Spring Boot','projets']]],
+    'Data Eng. & Cloud': ['Faire circuler les données et mettre en production.', [['Docker','PFE · pipeline'],['Airflow','pipeline'],['dbt','pipeline'],['GitHub Actions','PFE'],['GitLab CI','projets'],['AWS EC2','PFE'],['Azure','Imperia AI'],['Serveurs GPU','projets']]]
+  };
+  const cats = document.getElementById('cats'), box = document.getElementById('skillbox');
+  function show(k){ [...cats.children].forEach(b => b.classList.toggle('on', b.dataset.k === k));
+    box.innerHTML = '<h3>' + k + '</h3><p>' + data[k][0] + '</p><div class="chips">' +
+      data[k][1].map((s,i) => '<div class="chip" style="animation-delay:' + (i*45) + 'ms">' + s[0] + '<em>' + s[1] + '</em></div>').join('') + '</div>'; }
+  Object.keys(data).forEach(k => { const b = document.createElement('button'); b.dataset.k = k; b.innerHTML = k + '<small>' + data[k][1].length + '</small>'; b.onclick = () => show(k); cats.appendChild(b); });
+  show('IA & LLM');
+})();
+
+/* ---------- divers : apparition, nav, progression, halo, cartes ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+const secs = ['top','pfe','experiences','projets','competences','parcours','contact'].map(id => document.getElementById(id));
+const dots = [...document.querySelectorAll('#dots a')];
+addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', scrollY > 20);
+  const h = document.documentElement; document.getElementById('progress').style.width = (scrollY / (h.scrollHeight - innerHeight) * 100) + '%';
+  let cur = 0; secs.forEach((s,i) => { if (s.getBoundingClientRect().top < innerHeight*0.45) cur = i; });
+  dots.forEach((d,i) => d.classList.toggle('on', i === cur));
+}, {passive:true});
+dispatchEvent(new Event('scroll'));
+const glow = document.getElementById('glow');
+addEventListener('pointermove', e => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; });
+document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', (e.clientX-r.left)+'px'); c.style.setProperty('--y', (e.clientY-r.top)+'px'); }));
+document.querySelectorAll('#filters button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('#pgrid .card').forEach(c => c.classList.toggle('hide', b.dataset.f !== 'Tous' && c.dataset.cat !== b.dataset.f));
+});
+const mail = document.getElementById('mail');
+mail.addEventListener('click', () => { navigator.clipboard && navigator.clipboard.writeText('ritejdk3@gmail.com'); document.getElementById('copied').textContent = 'copié ✓'; setTimeout(() => document.getElementById('copied').textContent = 'copier', 1800); });
+</script>
 </body>
 </html>
