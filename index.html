@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ritej Dkhili — Ingénieur IA & Data Science</title>
+<meta name="description" content="Portfolio de Ritej Dkhili, ingénieur IA & Data Science : systèmes multi-agents, RAG / GraphRAG, IA générative.">
+<style>
+  :root{
+    --ink:#14202e; --muted:#5b6b7c; --line:#e3e8ee; --bg:#fbfcfd; --card:#ffffff;
+    --accent:#1f4e79; --accent-soft:#eaf1f8; --accent-2:#2f7d6b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px}
+  a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  /* Navigation */
+  nav{position:sticky;top:0;z-index:10;background:rgba(251,252,253,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  nav .logo{font-weight:700;color:var(--ink);letter-spacing:.2px}
+  nav .links a{color:var(--muted);margin-left:22px;font-size:15px}
+  nav .links a:hover{color:var(--accent)}
+  @media (max-width:720px){nav .links{display:none}}
+
+  /* Hero */
+  header.hero{padding:88px 0 64px}
+  .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:5px 12px;border-radius:999px;margin-bottom:18px}
+  .hero h1{font-size:clamp(36px,6vw,56px);line-height:1.1;letter-spacing:-1px}
+  .hero h2{font-size:clamp(20px,3vw,26px);font-weight:500;color:var(--accent);margin:10px 0 20px}
+  .hero p{max-width:680px;color:var(--muted);font-size:18px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--ink);background:var(--card);transition:.15s}
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btn.primary:hover{background:#173d5f;color:#fff}
+
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  .kicker{font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+  section h3.title{font-size:30px;letter-spacing:-.5px;margin-bottom:28px}
+
+  /* Projet phare */
+  .feature{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px;box-shadow:0 10px 30px rgba(20,32,46,.05)}
+  .feature .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+  .feature h4{font-size:24px}
+  .meta{color:var(--muted);font-size:14px}
+  .feature .lead{margin:12px 0 22px;color:var(--muted);font-size:17px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:26px}
+  .stat{background:var(--accent-soft);border-radius:12px;padding:16px}
+  .stat b{display:block;font-size:26px;color:var(--accent);line-height:1.2}
+  .stat span{font-size:14px;color:var(--muted)}
+
+  /* Schéma d'architecture */
+  .archi{border:1px dashed #c9d5e2;border-radius:14px;padding:20px;margin-bottom:24px;background:#fcfdff}
+  .archi .row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+  .node{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;text-align:center;min-width:150px}
+  .node small{display:block;color:var(--muted);font-size:12px}
+  .node.main{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+  .node.agent{border-color:#b8d8cf;background:#f1f8f6}
+  .arrow{text-align:center;color:#9aabbd;font-size:18px;line-height:1;margin:8px 0}
+
+  ul.points{list-style:none;display:grid;gap:10px}
+  ul.points li{padding-left:22px;position:relative}
+  ul.points li::before{content:"";position:absolute;left:4px;top:10px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .chip{font-size:13px;padding:4px 11px;border-radius:999px;background:#f1f4f7;color:#334457;border:1px solid var(--line)}
+
+  /* Cartes */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .grid.g2{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+  @media (max-width:820px){.grid.g2{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;transition:.15s}
+  .card:hover{border-color:#c6d4e3;box-shadow:0 8px 24px rgba(20,32,46,.06)}
+  .card .where{font-size:13px;font-weight:600;color:var(--accent-2);margin-bottom:6px}
+  .card h4{font-size:18px;margin-bottom:8px;line-height:1.35}
+  .card p{color:var(--muted);font-size:15px;flex:1}
+  .card .chips{margin-top:16px}
+
+  /* Parcours */
+  .timeline{display:grid;gap:16px}
+  .tl{display:grid;grid-template-columns:170px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .tl:last-child{border-bottom:none}
+  .tl .date{color:var(--muted);font-size:14px;font-weight:600}
+  .tl h4{font-size:17px}
+  .tl p{color:var(--muted);font-size:15px}
+  @media (max-width:640px){.tl{grid-template-columns:1fr;gap:4px}}
+
+  /* Compétences */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+  .skill h4{font-size:15px;margin-bottom:10px}
+
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px}
+  .simple{list-style:none;display:grid;gap:10px}
+  .simple li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .simple li span{display:block;color:var(--muted);font-size:14px}
+
+  footer{padding:56px 0 70px;border-top:1px solid var(--line);text-align:center}
+  footer h3{font-size:28px;margin-bottom:10px}
+  footer p{color:var(--muted);margin-bottom:24px}
+  footer .cta{justify-content:center}
+  .copy{margin-top:40px;font-size:13px;color:#8a99a8}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Ritej Dkhili</a>
+    <div class="links">
+      <a href="#projet-phare">Projet phare</a>
+      <a href="#experiences">Expériences</a>
+      <a href="#projets">Projets</a>
+      <a href="#competences">Compétences</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="tag">Disponible pour un poste en IA</span>
+    <h1>Ritej Dkhili</h1>
+    <h2>Ingénieur IA &amp; Data Science</h2>
+    <p>Ingénieur IA issu de l'ESSAI, spécialisé dans la conception de <strong>systèmes multi-agents</strong>, d'architectures <strong>RAG / GraphRAG</strong> et de solutions d'<strong>IA générative</strong> au service des métiers. Habitué à mener un projet de bout en bout, du besoin métier au déploiement cloud (Docker, CI/CD, AWS), avec une évaluation rigoureuse des résultats.</p>
+    <div class="cta">
+      <a class="btn primary" href="CV_Ritej_Dkhili.pdf" target="_blank" rel="noopener">Télécharger mon CV</a>
+      <a class="btn" href="https://www.linkedin.com/in/dkhili-ritej-515ba030a/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/ritejdkhili3" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="mailto:ritejdk3@gmail.com">ritejdk3@gmail.com</a>
+    </div>
+  </div>
+</header>
+
+<section id="projet-phare">
+  <div class="wrap">
+    <div class="kicker">Projet phare · Stage de fin d'études</div>
+    <h3 class="title">Assistant IA multi-agents pour l'assurance santé</h3>
+
+    <div class="feature">
+      <div class="head">
+        <h4>Healio Technologies</h4>
+        <span class="meta">Févr. 2026 – Juil. 2026 · Tunis</span>
+      </div>
+      <p class="lead">Un assistant où des agents IA spécialisés se partagent le travail des gestionnaires d'assurance santé : recherche documentaire, détection de fraude et remplissage automatique des bulletins de soins.</p>
+
+      <div class="stats">
+        <div class="stat"><b>15 min → 35 s</b><span>pour saisir un bulletin de soins</span></div>
+        <div class="stat"><b>0,87</b><span>fidélité des réponses (DeepEval)</span></div>
+        <div class="stat"><b>0,82 / 0,78</b><span>précision / rappel en détection de fraude</span></div>
+      </div>
+
+      <div class="archi" aria-label="Schéma de l'architecture">
+        <div class="row"><div class="node">Gestionnaire<small>Interface React / CopilotKit</small></div></div>
+        <div class="arrow">↓</div>
+        <div class="row"><div class="node main">Orchestrateur LangGraph<small>API FastAPI · mémoire persistante · outils via MCP</small></div></div>
+        <div class="arrow">↓</div>
+        <div class="row">
+          <div class="node agent">Agent recherche<small>documentaire</small></div>
+          <div class="node agent">Agent détection<small>de fraude</small></div>
+          <div class="node agent">Agent remplissage<small>des bulletins</small></div>
+        </div>
+        <div class="arrow">↓</div>
+        <div class="row">
+          <div class="node">GraphRAG · Neo4j<small>requêtes Cypher générées par le LLM</small></div>
+          <div class="node">Recherche hybride · Weaviate<small>dense + sparse</small></div>
+        </div>
+      </div>
+
+      <ul class="points">
+        <li>Conçu de bout en bout une <strong>architecture multi-agents (LangGraph)</strong> où des agents spécialisés se partagent le travail des gestionnaires.</li>
+        <li>Mis en place une base de connaissances hybride : <strong>GraphRAG (Neo4j)</strong> et <strong>recherche dense + sparse (Weaviate)</strong>, pour des réponses fiables et sourcées.</li>
+        <li>Mesuré la qualité avec <strong>DeepEval</strong> : fidélité des réponses de 0,87, détection de fraude avec une précision de 0,82 et un rappel de 0,78.</li>
+        <li>Livré une solution prête pour la production : <strong>FastAPI</strong>, <strong>MCP</strong>, <strong>React / CopilotKit</strong>, <strong>Docker</strong> sur <strong>AWS EC2</strong> et CI/CD <strong>GitHub Actions</strong>.</li>
+      </ul>
+      <div class="chips">
+        <span class="chip">LangGraph</span><span class="chip">GraphRAG</span><span class="chip">Neo4j</span><span class="chip">Weaviate</span><span class="chip">MCP</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">DeepEval</span><span class="chip">Docker</span><span class="chip">AWS EC2</span><span class="chip">GitHub Actions</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experiences">
+  <div class="wrap">
+    <div class="kicker">Expériences</div>
+    <h3 class="title">Ce que j'ai construit en stage</h3>
+    <div class="grid g2">
+      <article class="card">
+        <div class="where">Imperial Intelligent Technologies · 2025</div>
+        <h4>Assistant d'analyse de données en langage naturel</h4>
+        <p>La question d'un responsable métier est traduite en SQL, la requête est vérifiée avant exécution, puis le résultat est renvoyé sous forme de graphique commenté. Les équipes obtiennent leurs chiffres sans attendre l'équipe data.</p>
+        <div class="chips"><span class="chip">LangGraph</span><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">Plotly</span></div>
+      </article>
+      <article class="card">
+        <div class="where">Imperial Intelligent Technologies · 2025</div>
+        <h4>Comparaison des devis fournisseurs</h4>
+        <p>Extraction automatique des devis PDF, comparaison prix / délais / conditions, score par fournisseur et note de synthèse pour faciliter la décision d'achat.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">FastAPI</span></div>
+      </article>
+      <article class="card">
+        <div class="where">Tunisie Telecom · 2024</div>
+        <h4>Scénarios de test générés à partir des spécifications</h4>
+        <p>Un outil lit les spécifications fonctionnelles et propose automatiquement les scénarios de test correspondants (cas nominaux et cas limites), exportés en scripts pytest prêts à être relus par l'équipe QA.</p>
+        <div class="chips"><span class="chip">LLM</span><span class="chip">pytest</span><span class="chip">QA</span></div>
+      </article>
+      <article class="card">
+        <div class="where">Tunisie Telecom · 2024</div>
+        <h4>Veille concurrentielle des offres télécom</h4>
+        <p>Collecte planifiée des forfaits, prix et promotions des concurrents, résumé par LLM et rapport hebdomadaire envoyé à l'équipe marketing.</p>
+        <div class="chips"><span class="chip">Automatisation</span><span class="chip">LLM</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="projets">
+  <div class="wrap">
+    <div class="kicker">Projets académiques</div>
+    <h3 class="title">Projets personnels et d'école</h3>
+    <div class="grid">
+      <article class="card">
+        <h4>Détection des sujets émergents dans les avis clients</h4>
+        <p>Collecte d'avis et de commentaires publics sur une marque, regroupement automatique par thème (BERTopic) et alerte quand un sujet prend de l'ampleur, avec un résumé généré par LLM.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">BERTopic</span><span class="chip">LLM</span><span class="chip">Streamlit</span></div>
+      </article>
+      <article class="card">
+        <h4>Assistant de révision à partir des supports de cours</h4>
+        <p>Indexation de polycopiés et de notes manuscrites (OCR) pour répondre aux questions des étudiants en citant la page du cours, et génération de fiches et de quiz de révision.</p>
+        <div class="chips"><span class="chip">RAG</span><span class="chip">OCR</span><span class="chip">Qdrant</span><span class="chip">FastAPI</span></div>
+      </article>
+      <article class="card">
+        <h4>Simulateur vocal d'entretien d'embauche</h4>
+        <p>L'utilisateur passe un entretien à l'oral face à un recruteur virtuel adapté au poste visé, puis reçoit un retour détaillé sur le contenu et la clarté de ses réponses.</p>
+        <div class="chips"><span class="chip">Whisper</span><span class="chip">LLM</span><span class="chip">TTS</span><span class="chip">React</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="competences">
+  <div class="wrap">
+    <div class="kicker">Compétences</div>
+    <h3 class="title">Ma boîte à outils</h3>
+    <div class="skills">
+      <div class="skill"><h4>IA &amp; LLM</h4><div class="chips"><span class="chip">LangGraph</span><span class="chip">LangChain</span><span class="chip">Systèmes multi-agents</span><span class="chip">RAG</span><span class="chip">GraphRAG</span><span class="chip">MCP</span><span class="chip">Prompt engineering</span><span class="chip">DeepEval</span><span class="chip">Whisper</span><span class="chip">OCR</span></div></div>
+      <div class="skill"><h4>Data</h4><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Pandas</span><span class="chip">scikit-learn</span><span class="chip">BERTopic</span><span class="chip">Plotly</span><span class="chip">Streamlit</span></div></div>
+      <div class="skill"><h4>Bases de données</h4><div class="chips"><span class="chip">Neo4j (Cypher)</span><span class="chip">Weaviate</span><span class="chip">Qdrant</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span></div></div>
+      <div class="skill"><h4>Développement</h4><div class="chips"><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">Spring Boot</span><span class="chip">pytest</span></div></div>
+      <div class="skill"><h4>Cloud &amp; DevOps</h4><div class="chips"><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">GitLab CI</span><span class="chip">AWS (EC2)</span><span class="chip">Serveurs GPU</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="parcours">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <div class="kicker">Formation</div>
+        <h3 class="title">Parcours</h3>
+        <div class="timeline">
+          <div class="tl"><div class="date">2023 – 2026</div><div><h4>ESSAI – Cycle ingénieur</h4><p>École Supérieure de la Statistique et de l'Analyse de l'Information, Tunis</p></div></div>
+          <div class="tl"><div class="date">2021 – 2023</div><div><h4>IPEIN</h4><p>Cycle préparatoire – Mathématiques et Physique, Nabeul</p></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="kicker">Engagement</div>
+        <h3 class="title">Vie associative</h3>
+        <ul class="simple">
+          <li>Membre actif du Club Machine Learning<span>ESSAI</span></li>
+          <li>Membre actif du Microsoft Club<span>ENICarthage – École Nationale d'Ingénieurs de Carthage</span></li>
+          <li>Membre de la JCI Ariana<span>Jeune Chambre Internationale</span></li>
+        </ul>
+        <div class="kicker" style="margin-top:28px">Langues</div>
+        <div class="chips" style="margin-top:8px"><span class="chip">Arabe · langue maternelle</span><span class="chip">Français · courant</span><span class="chip">Anglais · courant</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h3>Travaillons ensemble</h3>
+    <p>Vous cherchez un ingénieur IA pour concevoir des solutions multi-agents ou RAG ? Écrivez-moi.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:ritejdk3@gmail.com">M'écrire</a>
+      <a class="btn" href="https://www.linkedin.com/in/dkhili-ritej-515ba030a/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="CV_Ritej_Dkhili.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+    </div>
+    <div class="copy">© 2026 Ritej Dkhili</div>
+  </div>
+</footer>
+
+</body>
+</html>
