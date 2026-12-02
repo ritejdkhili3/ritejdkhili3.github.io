@@ -26,6 +26,10 @@
 
   /* Hero */
   header.hero{padding:88px 0 64px}
+  .hero-grid{display:flex;align-items:center;gap:48px}
+  .hero-grid .txt{flex:1}
+  .avatar{width:220px;height:220px;border-radius:50%;object-fit:cover;flex-shrink:0;border:6px solid #fff;box-shadow:0 12px 34px rgba(20,32,46,.14)}
+  @media (max-width:760px){.hero-grid{flex-direction:column-reverse;align-items:flex-start;gap:28px}.avatar{width:150px;height:150px}}
   .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:5px 12px;border-radius:999px;margin-bottom:18px}
   .hero h1{font-size:clamp(36px,6vw,56px);line-height:1.1;letter-spacing:-1px}
   .hero h2{font-size:clamp(20px,3vw,26px);font-weight:500;color:var(--accent);margin:10px 0 20px}
@@ -118,7 +122,8 @@
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap">
+  <div class="wrap hero-grid">
+    <div class="txt">
     <span class="tag">Disponible pour un poste en IA</span>
     <h1>Ritej Dkhili</h1>
     <h2>Ingénieur IA &amp; Data Science</h2>
@@ -129,6 +134,8 @@
       <a class="btn" href="https://github.com/ritejdkhili3" target="_blank" rel="noopener">GitHub</a>
       <a class="btn" href="mailto:ritejdk3@gmail.com">ritejdk3@gmail.com</a>
     </div>
+    </div>
+    <img class="avatar" src="photo.jpg" alt="Photo de Ritej Dkhili">
   </div>
 </header>
 
