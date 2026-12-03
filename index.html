@@ -245,25 +245,24 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div>
       <img class="hero-photo" src="photo.jpg" alt="Photo de Ritej Dkhili">
       <div class="kicker">AI &amp; Data Engineer · Tunisie</div>
-      <h1><span class="line"><span>Plusieurs agents.</span></span><span class="line"><span>Une seule</span></span><span class="line"><span class="grad">intelligence.</span></span></h1>
-      <p class="lead">Je conçois des <b>systèmes multi-agents</b>, des architectures <b>RAG / GraphRAG</b> et des solutions d'<b>IA générative</b> au service des métiers, du besoin jusqu'au déploiement cloud, avec des résultats mesurés.</p>
+      <h1><span class="line"><span>De la donnée</span></span><span class="line"><span>à l'IA</span></span><span class="line"><span class="grad">en production.</span></span></h1>
+      <p class="lead">AI &amp; Data Engineer, je transforme les données en solutions concrètes : <b>analyse de données</b>, <b>machine learning</b>, <b>computer vision</b>, <b>IA générative</b> et <b>data engineering</b>, du besoin métier jusqu'au déploiement.</p>
       <div class="btns">
-        <a class="btn main" href="#pfe">Voir la démo ↓</a>
+        <a class="btn main" href="#projets">Voir mes projets ↓</a>
         <a class="btn" href="CV_Ritej_Dkhili.pdf" target="_blank" rel="noopener">Télécharger mon CV</a>
       </div>
-      <div class="typed"><span class="t-m">$</span> <i id="typed"></i><span class="caret"></span></div>
     </div>
     <div class="stage">
-      <div class="cap">Un orchestrateur, des agents spécialisés</div>
-      <canvas id="net" aria-label="Animation d'un réseau d'agents IA"></canvas>
-      <div class="hint">Survolez un agent</div>
+      <div class="cap">Mes domaines d'expertise</div>
+      <canvas id="net" aria-label="Animation de mes domaines : data, machine learning, computer vision, IA générative"></canvas>
+      <div class="hint">Survolez un domaine</div>
     </div>
   </div>
   <div class="strip reveal">
+    <div><small>Stages</small><b>4 en IA &amp; data</b></div>
+    <div><small>Projets</small><b class="grad">13 réalisés</b></div>
+    <div><small>Dernier stage</small><b>Healio · IA</b></div>
     <div><small>Formation</small><b>Ingénieur · ESSAI</b></div>
-    <div><small>Projet de fin d'études</small><b class="grad">8 min → 35 s</b></div>
-    <div><small>Expérience</small><b>4 stages IA &amp; data</b></div>
-    <div><small>Spécialité</small><b>IA · Data · ML</b></div>
   </div>
 </header>
 
@@ -403,8 +402,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="sec-k reveal">Contact</div>
-    <h2 class="reveal">Construisons votre <span class="grad">prochain agent</span>.</h2>
-    <p class="sec-p reveal">Je suis disponible pour un poste en IA. Écrivez-moi, je réponds rapidement.</p>
+    <h2 class="reveal">Transformons vos données <span class="grad">en résultats</span>.</h2>
+    <p class="sec-p reveal">Je suis disponible pour un poste en IA et data. Écrivez-moi, je réponds rapidement.</p>
     <div class="mail reveal" id="mail" role="button" tabindex="0">ritejdk3@gmail.com <small id="copied">copier</small></div>
     <div class="socials reveal">
       <a class="btn" href="https://www.linkedin.com/in/dkhili-ritej-515ba030a/" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -421,9 +420,9 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- réseau d'agents (canvas) ---------- */
 (() => {
   const cv = document.getElementById('net'), ctx = cv.getContext('2d');
-  const names = [['Recherche','documentaire'],['Fraude','détection'],['Saisie','bulletins'],['GraphRAG','Neo4j'],['Évaluation','DeepEval'],['Déploiement','AWS · Docker']];
+  const names = [['Data Analysis','SQL · Power BI'],['Machine Learning','XGBoost · LightGBM'],['Computer Vision','YOLO · OpenCV'],['IA générative','LLM · RAG'],['Agents IA','LangGraph · MCP'],['Data Engineering','Spark · Airflow'],['MLOps','Docker · AWS']];
   let W, H, R, agents = [], msgs = [], hover = -1, t = 0, mouse = {x: -1, y: -1};
-  function size(){ const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width*d; cv.height = r.height*d; ctx.setTransform(d,0,0,d,0,0); W = r.width; H = r.height; R = Math.min(W,H)*0.36; }
+  function size(){ const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width*d; cv.height = r.height*d; ctx.setTransform(d,0,0,d,0,0); W = r.width; H = r.height; R = Math.min(W/2-70, H*0.34); }
   size(); addEventListener('resize', size);
   agents = names.map((n,i) => ({n, a: i/names.length*Math.PI*2 - Math.PI/2}));
   cv.addEventListener('mousemove', e => { const r = cv.getBoundingClientRect(); mouse = {x: e.clientX-r.left, y: e.clientY-r.top}; });
@@ -454,28 +453,18 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const rg = ctx.createRadialGradient(cx,cy,0,cx,cy,70*pulse); rg.addColorStop(0,'rgba(139,123,255,.35)'); rg.addColorStop(1,'rgba(139,123,255,0)');
     ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(cx,cy,70*pulse,0,Math.PI*2); ctx.fill();
     ctx.fillStyle = '#0d1320'; ctx.strokeStyle = 'rgba(139,123,255,.9)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(cx,cy,34,0,Math.PI*2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#e8eef8'; ctx.font = '600 12px "Space Grotesk",sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Orchestrateur', cx, cy+3);
-    ctx.fillStyle = '#8b98ad'; ctx.font = '10px "JetBrains Mono",monospace'; ctx.fillText('LangGraph', cx, cy+52);
+    ctx.fillStyle = '#e8eef8'; ctx.font = '600 12px "Space Grotesk",sans-serif'; ctx.textAlign = 'center'; ctx.fillText('IA & Data', cx, cy+4);
+    ctx.fillStyle = '#8b98ad'; ctx.font = '10px "JetBrains Mono",monospace'; ctx.fillText('Ritej Dkhili', cx, cy+52);
     // agents
     P.forEach((p,i) => { const on = i===hover, r = on ? 11 : 8;
       ctx.fillStyle = on ? '#3fe0b5' : '#0d1320'; ctx.strokeStyle = '#3fe0b5'; ctx.lineWidth = 1.5;
       ctx.shadowColor = '#3fe0b5'; ctx.shadowBlur = on ? 22 : 8; ctx.beginPath(); ctx.arc(p.x,p.y,r,0,Math.PI*2); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
-      const right = p.x >= cx; ctx.textAlign = right ? 'left' : 'right'; const dx = right ? 18 : -18;
-      ctx.fillStyle = on ? '#ffffff' : '#e8eef8'; ctx.font = '600 13px "Space Grotesk",sans-serif'; ctx.fillText(agents[i].n[0], p.x+dx, p.y-2);
-      ctx.fillStyle = '#8b98ad'; ctx.font = '10.5px "JetBrains Mono",monospace'; ctx.fillText(agents[i].n[1], p.x+dx, p.y+13); });
+      ctx.textAlign = 'center';
+      ctx.fillStyle = on ? '#ffffff' : '#e8eef8'; ctx.font = '600 13px "Space Grotesk",sans-serif'; ctx.fillText(agents[i].n[0], p.x, p.y+27);
+      ctx.fillStyle = '#8b98ad'; ctx.font = '10.5px "JetBrains Mono",monospace'; ctx.fillText(agents[i].n[1], p.x, p.y+41); });
     requestAnimationFrame(draw);
   }
   draw();
-})();
-
-/* ---------- texte tapé ---------- */
-(() => {
-  const words = ['construire un agent qui lit vos documents', 'connecter un LLM à un graphe Neo4j', 'mesurer la fidélité d\'un RAG', 'déployer sur AWS avec Docker'];
-  const el = document.getElementById('typed'); let w = 0, c = 0, del = false;
-  (function tick(){ const s = words[w]; el.textContent = s.slice(0, c);
-    if (!del && c < s.length) c++; else if (!del) { del = true; return setTimeout(tick, 1600); }
-    else if (c > 0) c--; else { del = false; w = (w+1) % words.length; }
-    setTimeout(tick, del ? 28 : 55); })();
 })();
 
 /* ---------- démo PFE ---------- */
