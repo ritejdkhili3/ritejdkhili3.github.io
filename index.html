@@ -58,6 +58,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 
 /* hero */
 .hero{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:30px;padding-top:90px}
+.hero-photo{width:132px;height:132px;border-radius:50%;object-fit:cover;display:block;margin-bottom:24px;padding:3px;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 10px 40px rgba(139,123,255,.35)}
+@media(max-width:560px){.hero-photo{width:104px;height:104px}}
 .kicker{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--a2);text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;gap:10px}
 .kicker::before{content:"";width:28px;height:1px;background:var(--a2)}
 h1{font-family:var(--head);font-size:clamp(40px,5.4vw,72px);line-height:1;letter-spacing:-2.5px;font-weight:600}
@@ -241,6 +243,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <header class="wrap" id="top">
   <div class="hero">
     <div>
+      <img class="hero-photo" src="photo.jpg" alt="Photo de Ritej Dkhili">
       <div class="kicker">AI &amp; Data Engineer · Tunisie</div>
       <h1><span class="line"><span>Plusieurs agents.</span></span><span class="line"><span>Une seule</span></span><span class="line"><span class="grad">intelligence.</span></span></h1>
       <p class="lead">Je conçois des <b>systèmes multi-agents</b>, des architectures <b>RAG / GraphRAG</b> et des solutions d'<b>IA générative</b> au service des métiers, du besoin jusqu'au déploiement cloud, avec des résultats mesurés.</p>
